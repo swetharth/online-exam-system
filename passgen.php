@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>SITAM ONLINE EXAMINATIONS</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<style>
+body{
+	margin-left:10%;
+	margin-right:10%;
+	margin-top:10%;
+	
+  background:lightblue;
+}
+
+ #thin {
+            border-color: green;
+            border-bottom-style: solid;
+            border-bottom-width: thin;
+        }
+</style>
+<style>
+
+#registration-form {
+  font-family:'Open Sans Condensed', sans-serif;
+  width: 400px;
+  min-width:250px;
+  margin: 20px auto;
+  position: relative;
+}
+
+#registration-form .fieldset {
+  background-color:#d5d5d5;
+
+  border-radius: 3px;
+  
+}
+
+ #registration-form legend {
+  text-align: center;
+  background: #364351;
+  width: 100%;
+  padding: 30px 0;
+  border-radius: 3px 3px 0 0;
+  color: white;
+font-size:2em;
+}
+
+.fieldset form{
+  border:1px solid #2f2f2f;
+  margin:0 auto;
+  display:block;
+  width:100%;
+  padding:30px 20px;
+  box-sizing:border-box;
+  border-radius:0 0 3px 3px;
+}
+.placeholder #registration-form label {
+  display: none;
+}
+ .no-placeholder #registration-form label{
+margin-left:5px;
+  position:relative;
+  display:block;
+  color:grey;
+  text-shadow:0 1px white;
+  font-weight:bold;
+}
+/* all */
+::-webkit-input-placeholder { text-shadow:1px 1px 1px white; font-weight:bold; }
+::-moz-placeholder { text-shadow:0 1px 1px white; font-weight:bold; } /* firefox 19+ */
+:-ms-input-placeholder { text-shadow:0 1px 1px white; font-weight:bold; } /* ie */
+#registration-form input[type=text] {
+  padding: 15px 20px;
+  border-radius: 1px;
+  margin:5px auto;
+  background-color:#f7f7f7;
+  border: 1px solid silver;
+
+  -webkit-box-shadow: inset 0 1px 5px rgba(0,0,0,0.2);
+  box-shadow: inset 0 1px 5px rgba(0,0,0,0.2), 0 1px rgba(255,255,255,.8);
+  width: 100%;
+
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -ms-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-transition:background-color .5s ease;
+-moz-transition:background-color .5s ease;
+-o-transition:background-color .5s ease;
+-ms-transition:background-color .5s ease;
+transition:background-color .5s ease;
+}
+.no-placeholder #registration-form input[type=text] {
+  padding: 10px 20px;
+}
+
+#registration-form input[type=text]:active, .placeholder #registration-form input[type=text]:focus {
+  outline: none;
+  border-color: silver;
+  background-color:white;
+}
+
+#registration-form input[type=submit] {
+  font-family:'Open Sans Condensed', sans-serif;
+  text-transform:uppercase;
+  outline:none;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -ms-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 100%;
+  background-color: #5C8CA7;
+  padding: 10px;
+  color: white;
+  border: 1px solid #3498db;
+  border-radius: 3px;
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-top: 5px;
+  cursor: pointer;
+  position:relative;
+  top:0;
+}
+
+#registration-form input[type=submit]:hover {
+  background-color: #2980b9;
+}
+
+#registration-form input[type=submit]:active {
+background:#5C8CA7;
+}
+
+
+.parsley-error-list{
+background-color:#C34343;
+padding: 5px 11px;
+margin: 0;
+list-style: none;
+border-radius: 0 0 3px 3px;
+margin-top:-5px;
+  margin-bottom:5px;
+  color:white;
+  border:1px solid #870d0d;
+  border-top:none;
+    -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  position:relative;
+  top:-1px;
+  text-shadow:0px 1px 1px #460909;
+    font-weight:700;
+  font-size:12px;
+}
+.parsley-error{
+  border-color:#870d0d!important;
+  border-bottom:none;
+}
+#registration-form select{
+  width:100%;
+  padding:5px;
+}
+::-moz-focus-inner {
+  border: 0;
+}
+</style>
+ 	
+
+<?php
+include 'db1.php';
+
+
+	if(isset($_POST['submit']))
+{
+	$class=$_POST['class'];
+$res=mysqli_query($connection,"SELECT COUNT(*) FROM students WHERE class='$class';");
+$rows = mysqli_fetch_array($res);
+$total = $rows[0];
+
+$string = 'abcdefghijklmnopqrstuvwxyz';
+
+// result array of random strings
+$result = array();
+
+
+// number of letters in the random string to be generated
+$letters = 5;
+
+// total number of word you want to generate
+$num =$total;
+
+for ($i=0;$i<$num;$i++) {
+	$result[] = substr(str_shuffle($string), 0, $letters);
+	
+
+
+}
+
+
+
+ 
+$tt=mysqli_query($connection,"SELECT * FROM students WHERE class='$class'");
+
+
+while($row=mysqli_fetch_array($tt))
+	{ 
+
+	
+		$a[]=$row['roll'];
+
+
+
+	
+	}
+	
+for($k=0;$k<$num;$k++)
+{
+mysqli_query($connection,"UPDATE students SET pass='$result[$k]' WHERE roll='$a[$k]' and class='$class'");
+
+}?>
+<p class="text-success"><?php echo "Generated Successfully";?></p>
+<?php	
+}
+	
+		?>
+
+<div id="registration-form">
+  <div class='fieldset'>
+    <legend>Generate password</legend>
+	
+    <form action="" method="post" data-validate="parsley" enctype="multipart/form-data" >
+      <div class='row'>
+	  <div class='row'>
+        
+<select  placeholder="SELECT CLASS"  name='class' data-required="true" data-type="text" data-error-message="Name of Class is required">
+ <option value="">SELECT CLASS</option>
+  <option value="CSE2-1">CSE2-1</option>
+  <option value="CSE2-2">CSE2-2</option>
+   <option value="CSE3-1">CSE3-1</option>
+  <option value="CSE3-2">CSE3-2</option> 
+  <option value="CSE4-1">CSE4-1</option>
+  <option value="CSE4-2">CSE4-2</option>
+    <option value="CSE-AI&DS2-1">CSE-AI&DS2-1</option>
+  <option value="CSE-AI&DS2-2">CSE-AI&DS2-2</option>
+   <option value="CSE-AI&DS3-1">CSE-AI&DS3-1</option>
+  <option value="CSE-AI&DS3-2">CSE-AI&DS3-2</option> 
+  <option value="CSE-AI&DS4-1">CSE-AI&DS4-1</option>
+  <option value="CSE-AI&DS4-2">CSE-AI&DS4-2</option>
+
+</select>
+        </div><BR>
+	      
+	 
+						
+	 <input type="submit" name="submit" value="SUBMIT">
+    </form>
+  </div>
+</div>
